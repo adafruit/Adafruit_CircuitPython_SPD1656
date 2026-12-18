@@ -7,16 +7,23 @@ Draw a border and screen filled with color and layer text on top
 of it.
 """
 
+import sys
+
 import bitmaptools
 import board
 import displayio
 import fourwire
+import supervisor
 import terminalio
 from adafruit_display_text.bitmap_label import Label
 
 import adafruit_spd1656
 
-displayio.release_displays()
+# Release any display and its resources kept from an earlier run.
+if sys.implementation.version[0] < 11:
+    displayio.release_displays()
+elif supervisor.runtime.display:
+    supervisor.runtime.display.deinit()
 
 # This pinout works on a Feather RP2040 and may need to be altered for other boards.
 spi = board.SPI()  # Uses SCK and MOSI
